@@ -2,6 +2,22 @@
 
 All notable changes to Soplos Plymouth Manager are documented in this file.
 
+## [3.0.0-1] - 2026-12-09
+
+### Changed
+
+- The fixed hero banner now uses the same layout as the other 3.0 Soplos
+  applications: the icon and title stay at the head of the window, the window
+  controls float at the top right, and the theme gallery scrolls below the
+  banner. The language selector remains in the hero.
+- The screenshot set has been updated.
+
+### Fixed
+
+- On virtual machines, WebKitGTK 2.54 keeps the renderer active and uses
+  shared-memory DMA-BUF instead of disabling DMA-BUF, avoiding blank or
+  partially painted windows.
+
 ## [3.0.0] - 2026-11-17
 
 First stable release.

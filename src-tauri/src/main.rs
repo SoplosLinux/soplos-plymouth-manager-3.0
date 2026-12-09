@@ -13,12 +13,14 @@ fn main() {
         std::process::exit(soplos_plymouth_manager_lib::run_ops_file(&args[2], args.get(3).map(String::as_str)));
     }
 
-    // WebKitGTK's DMA-BUF renderer causes protocol errors on Wayland with
-    // NVIDIA/Nouveau drivers on physical hardware, as well as blank windows on
-    // virtual GPUs. It is disabled by default on all hardware, as in Soplos
-    // Welcome, unless the environment already says otherwise.
-    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
-        std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
+    // WebKitGTK's DMA-BUF renderer can leave the window blank on virtual GPUs, and
+    // turning it off makes WebKitGTK 2.54 draw only the parts that change, so the
+    // window shows in pieces. The renderer stays on and uses shared memory instead
+    // of the GPU, unless the environment already says otherwise.
+    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none()
+        && std::env::var_os("WEBKIT_DMABUF_RENDERER_FORCE_SHM").is_none()
+    {
+        std::env::set_var("WEBKIT_DMABUF_RENDERER_FORCE_SHM", "1");
     }
 
     soplos_plymouth_manager_lib::run()

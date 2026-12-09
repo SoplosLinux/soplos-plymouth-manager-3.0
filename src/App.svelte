@@ -13,6 +13,7 @@
   import type { EnvironmentInfo } from "./lib/themes";
   import AboutDialog from "./components/AboutDialog.svelte";
   import DialogHost from "./components/DialogHost.svelte";
+  import Hero from "./components/Hero.svelte";
   import Themes from "./views/Themes.svelte";
 
   // The frame of the other Soplos 3.0 programs without a sidebar (WebApp
@@ -69,36 +70,24 @@
 
 <svelte:window on:keydown={handleKeydown} />
 
-<div class="h-screen bg-dark {$frameless && !$maximized ? 'window-card' : ''}">
+<div class="relative h-screen bg-dark {$frameless && !$maximized ? 'window-card' : ''}">
 <div class="relative flex flex-col h-full overflow-hidden">
   {#if $frameless}
-    <div class="relative h-7 shrink-0" data-tauri-drag-region>
-      <div class="absolute right-2 top-[3px]"><WindowControls /></div>
-    </div>
+    <div class="absolute right-2 top-[5px] z-40"><WindowControls /></div>
   {/if}
 
-  <div class="p-4 pb-0 shrink-0 {$frameless ? 'pt-0' : ''}" data-tauri-drag-region="deep">
-    <div
-      class="relative rounded border border-border overflow-hidden flex flex-col items-start justify-end p-4 min-h-[110px]"
-      style="background: linear-gradient(rgba(20, 20, 22, 0.25), rgba(20, 20, 22, 0.82)), url('/assets/hero/plymouth-manager-background.jpg'); background-size: cover; background-position: center;"
+  <Hero title={$_("hero.title")} description={$_("hero.description")} icon={Check}>
+    <select
+      value={$locale}
+      on:change={onLanguageChange}
+      class="appearance-none bg-primary/20 backdrop-blur-sm border border-primary/30 text-primary rounded px-2 py-1 text-[0.7rem] focus:outline-none"
+      title={$_("sidebar.language")}
     >
-      <div class="absolute top-3 right-3">
-        <select
-          value={$locale}
-          on:change={onLanguageChange}
-          class="appearance-none bg-primary/20 backdrop-blur-sm border border-primary/30 text-primary rounded px-2 py-1 text-[0.7rem] focus:outline-none"
-          title={$_("sidebar.language")}
-        >
-          {#each SUPPORTED_LOCALES as code}
-            <option value={code}>{LOCALE_NAMES[code]}</option>
-          {/each}
-        </select>
-      </div>
-
-      <p class="text-white font-semibold text-[0.95rem]">{$_("hero.title")}</p>
-      <p class="text-[0.75rem] text-white/85 mt-0.5">{$_("hero.description")}</p>
-    </div>
-  </div>
+      {#each SUPPORTED_LOCALES as code}
+        <option value={code}>{LOCALE_NAMES[code]}</option>
+      {/each}
+    </select>
+  </Hero>
 
   <div class="flex-1 overflow-y-auto content-scroll p-4">
     <Themes bind:this={gallery} bind:canSingle bind:chosenCount bind:loading />
