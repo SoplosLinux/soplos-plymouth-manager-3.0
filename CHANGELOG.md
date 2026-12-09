@@ -2,6 +2,16 @@
 
 All notable changes to Soplos Plymouth Manager are documented in this file.
 
+## [3.0.0-2] - 2026-12-09
+
+### Fixed
+
+- On real hardware the images of the window were drawn as black squares until
+  something made them repaint. The previous revision forced the shared-memory
+  rendering of WebKitGTK on every machine; it is now forced only in virtual
+  machines, where it is needed, and on real hardware WebKitGTK uses its own
+  renderer. Either variable set by the user is still respected.
+
 ## [3.0.0-1] - 2026-12-09
 
 ### Changed
